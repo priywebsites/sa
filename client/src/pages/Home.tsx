@@ -16,7 +16,9 @@ export default function Home() {
       <Hero />
       <About />
       <Services />
-      <Gallery />
+      <Gallery onImageClick={(src) => {
+        window.dispatchEvent(new CustomEvent('openLightbox', { detail: { src } }));
+      }} />
       <Reviews />
       <Contact />
       <Footer />

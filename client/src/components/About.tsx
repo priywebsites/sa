@@ -4,8 +4,32 @@ import sahilImage from "@assets/cropped_circle_image_1754345766736.png";
 
 export default function About() {
   return (
-    <section id="about" className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" className="py-20 bg-gradient-to-br from-white via-gray-50 to-white relative overflow-hidden">
+      {/* Premium background elements */}
+      <div className="absolute inset-0">
+        {[...Array(8)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-3 h-3 bg-black/5 rounded-full"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+            }}
+            animate={{
+              scale: [0.5, 1.5, 0.5],
+              opacity: [0.1, 0.3, 0.1],
+              rotate: [0, 180, 360],
+            }}
+            transition={{
+              duration: 6 + Math.random() * 2,
+              repeat: Infinity,
+              delay: Math.random() * 3,
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -14,7 +38,19 @@ export default function About() {
             viewport={{ once: true }}
             className="text-center lg:text-left"
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-black mb-6">Meet Sahil</h2>
+            <motion.h2 
+              className="text-4xl md:text-5xl font-bold text-black mb-6"
+              animate={{ 
+                textShadow: [
+                  "0 2px 4px rgba(0,0,0,0.1)",
+                  "0 4px 8px rgba(0,0,0,0.2)",
+                  "0 2px 4px rgba(0,0,0,0.1)"
+                ]
+              }}
+              transition={{ duration: 3, repeat: Infinity }}
+            >
+              Meet Sahil
+            </motion.h2>
             <p className="text-lg text-gray-600 mb-6 leading-relaxed">
               With years of experience in the art of barbering, I've dedicated my craft to delivering precision cuts and premium grooming services. Every client deserves to look and feel their absolute best.
             </p>

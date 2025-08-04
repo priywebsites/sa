@@ -46,7 +46,29 @@ export default function Navigation() {
             animate={{ opacity: 1 }}
             className="flex-shrink-0"
           >
-            <h1 className="text-xl font-bold text-black">Sahil Hot Cuts</h1>
+            <h1 className="text-xl font-bold text-black">
+              Sahil{" "}
+              <motion.span
+                className="text-red-500"
+                animate={{ 
+                  textShadow: [
+                    "0 0 0px #ef4444",
+                    "0 0 10px #ef4444",
+                    "0 0 20px #ef4444",
+                    "0 0 10px #ef4444",
+                    "0 0 0px #ef4444"
+                  ]
+                }}
+                transition={{ 
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              >
+                Hot
+              </motion.span>{" "}
+              Cuts
+            </h1>
           </motion.div>
 
           {/* Desktop Menu */}

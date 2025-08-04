@@ -24,8 +24,32 @@ const reviews = [
 
 export default function Reviews() {
   return (
-    <section id="reviews" className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="reviews" className="py-20 bg-gradient-to-br from-gray-50 via-gray-100 to-gray-50 relative overflow-hidden">
+      {/* Premium background animation */}
+      <div className="absolute inset-0">
+        {[...Array(12)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-2 h-2 bg-gray-300/20 rounded-full"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+            }}
+            animate={{
+              y: [0, -20, 0],
+              x: [0, 10, 0],
+              opacity: [0.2, 0.6, 0.2],
+            }}
+            transition={{
+              duration: 4 + Math.random() * 2,
+              repeat: Infinity,
+              delay: Math.random() * 2,
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -47,8 +71,13 @@ export default function Reviews() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
               viewport={{ once: true }}
-              whileHover={{ scale: 1.02, y: -5 }}
-              className="bg-white rounded-2xl p-8 shadow-lg hover-lift"
+              whileHover={{ 
+                scale: 1.05, 
+                y: -10,
+                rotateY: 2,
+                boxShadow: "0 20px 40px rgba(0,0,0,0.15)"
+              }}
+              className="bg-white rounded-3xl p-8 shadow-xl relative overflow-hidden group premium-card"
             >
               <div className="flex items-center mb-4">
                 <div className="flex text-yellow-400">
