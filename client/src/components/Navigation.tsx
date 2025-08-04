@@ -35,9 +35,19 @@ export default function Navigation() {
     <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled ? "bg-white/95 backdrop-blur-md shadow-sm" : "bg-white/95 backdrop-blur-md"
-      } border-b border-gray-100`}
+      className={`fixed top-0 w-full z-50 transition-all duration-500 ${
+        isScrolled ? "bg-gradient-to-r from-white/90 via-white/95 to-white/90 backdrop-blur-xl shadow-2xl" : "bg-gradient-to-r from-white/85 via-white/90 to-white/85 backdrop-blur-xl"
+      } border-b border-gray-200/50`}
+      style={{
+        background: isScrolled 
+          ? "linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,250,252,0.98) 50%, rgba(255,255,255,0.95) 100%)"
+          : "linear-gradient(135deg, rgba(255,255,255,0.90) 0%, rgba(248,250,252,0.95) 50%, rgba(255,255,255,0.90) 100%)",
+        backdropFilter: "blur(20px) saturate(180%)",
+        WebkitBackdropFilter: "blur(20px) saturate(180%)",
+        boxShadow: isScrolled 
+          ? "0 8px 32px rgba(0,0,0,0.1), 0 2px 16px rgba(0,0,0,0.05), inset 0 1px 0 rgba(255,255,255,0.8)"
+          : "0 4px 16px rgba(0,0,0,0.05), inset 0 1px 0 rgba(255,255,255,0.6)"
+      }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">

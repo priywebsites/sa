@@ -90,22 +90,85 @@ export default function About() {
           >
             <div className="relative">
               <motion.div
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.3 }}
-                className="w-80 h-80 rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center shadow-2xl hover-lift"
+                whileHover={{ 
+                  scale: 1.08,
+                  rotateY: 5,
+                  rotateX: 2,
+                }}
+                transition={{ duration: 0.6, type: "spring", stiffness: 100 }}
+                className="w-80 h-80 rounded-full bg-gradient-to-br from-gray-100 via-white to-gray-200 flex items-center justify-center shadow-2xl relative group"
+                style={{
+                  background: "linear-gradient(135deg, #f8fafc 0%, #ffffff 25%, #f1f5f9 50%, #e2e8f0 75%, #f8fafc 100%)",
+                  boxShadow: "0 25px 50px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.8)"
+                }}
               >
-                <img
+                {/* Floating particles around image */}
+                {[...Array(8)].map((_, i) => (
+                  <motion.div
+                    key={i}
+                    className="absolute w-2 h-2 bg-black/10 rounded-full"
+                    style={{
+                      left: `${30 + Math.cos((i * Math.PI * 2) / 8) * 140}px`,
+                      top: `${30 + Math.sin((i * Math.PI * 2) / 8) * 140}px`,
+                    }}
+                    animate={{
+                      scale: [0.5, 1.5, 0.5],
+                      opacity: [0.2, 0.6, 0.2],
+                      rotate: [0, 360],
+                    }}
+                    transition={{
+                      duration: 4 + i * 0.2,
+                      repeat: Infinity,
+                      delay: i * 0.3,
+                    }}
+                  />
+                ))}
+                
+                <motion.img
                   src={sahilImage}
                   alt="Sahil - Professional Barber"
-                  className="w-72 h-72 rounded-full object-cover border-4 border-white shadow-lg"
+                  className="w-72 h-72 rounded-full object-cover border-4 border-white shadow-lg relative z-10"
+                  whileHover={{
+                    scale: 1.02,
+                    filter: "brightness(1.1) contrast(1.1)"
+                  }}
+                  transition={{ duration: 0.4 }}
+                />
+                
+                {/* Animated border glow */}
+                <motion.div
+                  className="absolute inset-0 rounded-full border-2 border-black/20"
+                  animate={{
+                    scale: [1, 1.05, 1],
+                    opacity: [0.3, 0.6, 0.3],
+                  }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
                 />
               </motion.div>
+              
               <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 3, repeat: Infinity }}
-                className="absolute -bottom-4 -right-4 bg-black text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg"
+                animate={{ 
+                  y: [0, -15, 0],
+                  rotate: [0, 10, -10, 0],
+                  scale: [1, 1.1, 1]
+                }}
+                transition={{ 
+                  duration: 4, 
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+                whileHover={{
+                  scale: 1.2,
+                  rotate: 180,
+                  boxShadow: "0 0 30px rgba(0,0,0,0.3)"
+                }}
+                className="absolute -bottom-4 -right-4 bg-gradient-to-br from-black via-gray-800 to-black text-white w-20 h-20 rounded-full flex items-center justify-center shadow-2xl cursor-pointer"
               >
-                <Scissors size={24} className="text-white" />
+                <Scissors size={28} className="text-white" />
               </motion.div>
             </div>
           </motion.div>

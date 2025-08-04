@@ -3,12 +3,20 @@ import { useState } from "react";
 
 const galleryImages = [
   {
-    src: "/attached_assets/Screenshot 2025-08-04 at 5.00.07 PM_1754345756882.png",
+    src: "/attached_assets/Screenshot 2025-08-04 at 5.00.07 PM_1754345756882_1754346431148.png",
     alt: "Professional fade haircut with precise side part",
   },
   {
-    src: "/attached_assets/Screenshot 2025-08-04 at 5.00.33 PM_1754345756882.png",
+    src: "/attached_assets/Screenshot 2025-08-04 at 5.00.33 PM_1754345756882_1754346428779.png",
     alt: "Modern bowl cut with clean fade transition",
+  },
+  {
+    src: "/attached_assets/Screenshot 2025-08-04 at 5.00.48 PM_1754345756883_1754346425377.png",
+    alt: "Sharp side part with textured top styling",
+  },
+  {
+    src: "/attached_assets/Screenshot 2025-08-04 at 5.01.23 PM_1754345756883_1754346422447.png",
+    alt: "Curly hair styling with tapered sides",
   },
 ];
 
@@ -68,7 +76,7 @@ export default function Gallery({ onImageClick }: GalleryProps) {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
           {galleryImages.map((image, index) => (
             <motion.div
               key={index}

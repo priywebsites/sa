@@ -70,15 +70,19 @@ export default function Services() {
           className="text-center mb-16"
         >
           <motion.h2 
-            className="text-4xl md:text-5xl font-bold text-black mb-6"
+            className="text-4xl md:text-5xl font-bold mb-6 holographic-text magnetic-hover"
+            whileHover={{
+              scale: 1.05,
+              textShadow: "0 0 20px rgba(0,0,0,0.3)"
+            }}
             animate={{ 
               textShadow: [
                 "0 0 0px rgba(0,0,0,0.1)",
-                "0 5px 10px rgba(0,0,0,0.2)",
+                "0 5px 15px rgba(0,0,0,0.3)",
                 "0 0 0px rgba(0,0,0,0.1)"
               ]
             }}
-            transition={{ duration: 3, repeat: Infinity }}
+            transition={{ duration: 4, repeat: Infinity }}
           >
             Premium Services
           </motion.h2>

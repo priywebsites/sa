@@ -80,11 +80,37 @@ export default function Reviews() {
               className="bg-white rounded-3xl p-8 shadow-xl relative overflow-hidden group premium-card"
             >
               <div className="flex items-center mb-4">
-                <div className="flex text-yellow-400">
+                <motion.div 
+                  className="flex text-red-500"
+                  animate={{
+                    filter: [
+                      "drop-shadow(0 0 0px #ef4444)",
+                      "drop-shadow(0 0 8px #ef4444)",
+                      "drop-shadow(0 0 0px #ef4444)"
+                    ]
+                  }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                >
                   {[...Array(review.rating)].map((_, i) => (
-                    <Star key={i} size={20} fill="currentColor" />
+                    <motion.div
+                      key={i}
+                      initial={{ scale: 0, rotate: -180 }}
+                      animate={{ scale: 1, rotate: 0 }}
+                      transition={{ 
+                        delay: i * 0.1,
+                        type: "spring",
+                        stiffness: 200
+                      }}
+                      whileHover={{ 
+                        scale: 1.2,
+                        rotate: 360,
+                        transition: { duration: 0.3 }
+                      }}
+                    >
+                      <Star size={20} fill="currentColor" />
+                    </motion.div>
                   ))}
-                </div>
+                </motion.div>
               </div>
               <p className="text-gray-600 mb-6 italic">"{review.review}"</p>
               <div className="flex items-center">

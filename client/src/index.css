@@ -151,4 +151,51 @@
   .floating-animation {
     animation: float 3s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
   }
+  
+  @keyframes magnetic {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(2px, -2px); }
+    50% { transform: translate(-1px, 2px); }
+    75% { transform: translate(-2px, -1px); }
+  }
+  
+  @keyframes holographic {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  
+  .magnetic-hover:hover {
+    animation: magnetic 0.3s ease-in-out;
+  }
+  
+  .holographic-text {
+    background: linear-gradient(45deg, #000000, #333333, #666666, #333333, #000000);
+    background-size: 400% 400%;
+    animation: holographic 3s ease infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .glass-morphism {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .ultra-glow {
+    position: relative;
+  }
+  
+  .ultra-glow::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    padding: 2px;
+    background: linear-gradient(45deg, transparent, rgba(0,0,0,0.1), transparent);
+    border-radius: inherit;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
 }
