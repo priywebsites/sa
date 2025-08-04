@@ -121,12 +121,20 @@ export default function Services() {
               />
               
               <motion.div 
-                className="w-20 h-20 bg-gradient-to-br from-black to-gray-700 rounded-full flex items-center justify-center mx-auto mb-6 relative z-10"
+                className="w-20 h-20 bg-gradient-to-br from-red-500 to-red-700 rounded-full flex items-center justify-center mx-auto mb-6 relative z-10"
                 whileHover={{ 
                   rotate: 360,
-                  scale: 1.1 
+                  scale: 1.1,
+                  boxShadow: "0 0 30px #ef4444"
                 }}
                 transition={{ duration: 0.6 }}
+                animate={{
+                  filter: [
+                    "drop-shadow(0 0 0px #ef4444)",
+                    "drop-shadow(0 0 10px #ef4444)",
+                    "drop-shadow(0 0 0px #ef4444)"
+                  ]
+                }}
               >
                 <service.icon size={28} className="text-white" />
               </motion.div>
@@ -138,12 +146,20 @@ export default function Services() {
                 href="tel:249-875-9597"
                 whileHover={{ 
                   scale: 1.1,
-                  boxShadow: "0 0 20px rgba(0,0,0,0.3)"
+                  boxShadow: "0 0 25px rgba(239,68,68,0.4)"
                 }}
                 whileTap={{ scale: 0.95 }}
-                className="bg-black text-white hover:bg-gray-800 px-6 py-3 rounded-full text-sm font-semibold transition-all duration-300 inline-flex items-center gap-2 relative z-10"
+                className="bg-black text-red-500 hover:bg-gray-800 hover:text-red-400 px-6 py-3 rounded-full text-sm font-semibold transition-all duration-300 inline-flex items-center gap-2 relative z-10"
+                animate={{
+                  textShadow: [
+                    "0 0 0px #ef4444",
+                    "0 0 10px #ef4444",
+                    "0 0 0px #ef4444"
+                  ]
+                }}
+                transition={{ duration: 2, repeat: Infinity }}
               >
-                <Phone size={16} />
+                <Phone size={16} className="text-red-500" />
                 Book Now
               </motion.a>
             </motion.div>

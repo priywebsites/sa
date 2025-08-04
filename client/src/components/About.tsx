@@ -137,10 +137,15 @@ export default function About() {
                 
                 {/* Animated border glow */}
                 <motion.div
-                  className="absolute inset-0 rounded-full border-2 border-black/20"
+                  className="absolute inset-0 rounded-full border-2 border-red-500/40"
                   animate={{
                     scale: [1, 1.05, 1],
-                    opacity: [0.3, 0.6, 0.3],
+                    opacity: [0.4, 0.8, 0.4],
+                    boxShadow: [
+                      "0 0 0px #ef4444",
+                      "0 0 20px #ef4444",
+                      "0 0 0px #ef4444"
+                    ]
                   }}
                   transition={{
                     duration: 3,

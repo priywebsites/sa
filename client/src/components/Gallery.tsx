@@ -3,19 +3,19 @@ import { useState } from "react";
 
 const galleryImages = [
   {
-    src: "/attached_assets/Screenshot 2025-08-04 at 5.00.07 PM_1754345756882_1754346431148.png",
+    src: "/images/haircut1.png",
     alt: "Professional fade haircut with precise side part",
   },
   {
-    src: "/attached_assets/Screenshot 2025-08-04 at 5.00.33 PM_1754345756882_1754346428779.png",
+    src: "/images/haircut2.png",
     alt: "Modern bowl cut with clean fade transition",
   },
   {
-    src: "/attached_assets/Screenshot 2025-08-04 at 5.00.48 PM_1754345756883_1754346425377.png",
+    src: "/images/haircut3.png",
     alt: "Sharp side part with textured top styling",
   },
   {
-    src: "/attached_assets/Screenshot 2025-08-04 at 5.01.23 PM_1754345756883_1754346422447.png",
+    src: "/images/haircut4.png",
     alt: "Curly hair styling with tapered sides",
   },
 ];
