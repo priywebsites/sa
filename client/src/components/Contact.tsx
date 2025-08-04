@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Clock, MapPin, Phone, Instagram, Calendar } from "lucide-react";
 import { useBusinessHours } from "@/hooks/useBusinessHours";
+import GoogleMap from "@/components/GoogleMap";
 
 const businessDays = [
   { name: "Monday", day: 1 },
@@ -134,6 +135,8 @@ export default function Contact() {
               </h3>
               <p className="text-gray-600 text-lg">Winnipeg, Manitoba, Canada</p>
             </div>
+
+            <GoogleMap />
 
             <div className="bg-black text-white rounded-2xl p-8 hover-lift">
               <h3 className="text-2xl font-bold mb-6 flex items-center">
