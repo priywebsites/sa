@@ -1,30 +1,27 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 
+import haircut1 from "@assets/Screenshot 2025-08-04 at 5.00.07 PM_1754345756882.png";
+import haircut2 from "@assets/Screenshot 2025-08-04 at 5.00.33 PM_1754345756882.png";
+import haircut3 from "@assets/Screenshot 2025-08-04 at 5.00.48 PM_1754345756883.png";
+import haircut4 from "@assets/Screenshot 2025-08-04 at 5.01.23 PM_1754345756883.png";
+
 const galleryImages = [
   {
-    src: "/attached_assets/Screenshot 2025-08-04 at 5.00.07 PM_1754345756882.png",
+    src: haircut1,
     alt: "Professional fade haircut with precise side part",
   },
   {
-    src: "/attached_assets/Screenshot 2025-08-04 at 5.00.33 PM_1754345756882.png",
+    src: haircut2,
     alt: "Modern bowl cut with clean fade transition",
   },
   {
-    src: "/attached_assets/Screenshot 2025-08-04 at 5.00.48 PM_1754345756883.png",
+    src: haircut3,
     alt: "Sharp side part with textured top styling",
   },
   {
-    src: "/attached_assets/Screenshot 2025-08-04 at 5.01.23 PM_1754345756883.png",
+    src: haircut4,
     alt: "Curly hair styling with tapered sides",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1622296089863-eb7fc530daa8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    alt: "Professional barber tools and equipment setup",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    alt: "Modern barber shop workspace with premium tools",
   },
 ];
 
