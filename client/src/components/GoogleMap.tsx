@@ -8,7 +8,7 @@ export default function GoogleMap() {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
       viewport={{ once: true }}
-      className="bg-gray-50 rounded-2xl p-8 hover-lift"
+      className="bg-gradient-to-br from-gray-50 via-white to-gray-100 rounded-2xl p-8 hover-lift"
     >
       <h3 className="text-2xl font-bold text-black mb-6">Find Me on the Map</h3>
       <div className="w-full h-80 rounded-xl overflow-hidden shadow-lg">
